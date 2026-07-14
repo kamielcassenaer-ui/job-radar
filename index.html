@@ -65,7 +65,7 @@
     <input id="q" type="search" placeholder="Search firm, title, location…">
     <button id="refresh">↻ Refresh</button>
   </div>
-  <div class="toolbar"><div class="tabs" id="loctabs"></div></div>
+  <div class="toolbar"><div class="tabs" id="loctabs"></div><div class="tabs" id="roletabs"></div></div>
   <div id="list"></div>
 </div>
 <div class="saved" id="saved">Saved ✓</div>
@@ -84,6 +84,10 @@ function locOf(j){
   if (s.includes("brussel")) return "brussels";
   return "other";
 }
+
+let role = "all";
+const IB_RX = /investment bank|\bib\b|m&a|merger|corporate finance|corp(orate)? fin|capital markets|\bdcm\b|\becm\b|leveraged|advisory|private equity|off[- ]?cycle|\banalyst\b|sponsors|restructuring/i;
+function isIB(j){ return IB_RX.test(j.title); }
 
 async function load(){
   const r = await fetch(SB + "/rest/v1/jobs?select=*&order=first_seen.desc&limit=1000", {headers: H});
@@ -119,10 +123,18 @@ function render(){
     '<button class="tab'+(loc===k?" active":"")+'" data-l="'+k+'">'+label+'<span class="n">'+lc[k]+'</span></button>').join("");
   document.querySelectorAll("#loctabs .tab").forEach(b => b.onclick = () => { loc = b.dataset.l; render(); });
 
+  let ibCount = 0;
+  for (const j of jobs) if (statusPass(j) && (loc==="all" || locOf(j)===loc) && isIB(j)) ibCount++;
+  document.getElementById("roletabs").innerHTML =
+    '<button class="tab'+(role==="all"?" active":"")+'" data-r="all">All roles</button>'
+    + '<button class="tab'+(role==="ib"?" active":"")+'" data-r="ib">★ IB / M&amp;A / CF<span class="n">'+ibCount+'</span></button>';
+  document.querySelectorAll("#roletabs .tab").forEach(b => b.onclick = () => { role = b.dataset.r; render(); });
+
   const ql = q.toLowerCase();
   const rows = jobs.filter(j =>
     statusPass(j) &&
     (loc==="all" || locOf(j)===loc) &&
+    (role==="all" || isIB(j)) &&
     (!ql || (j.firm+" "+j.title+" "+(j.location||"")).toLowerCase().includes(ql)));
 
   document.getElementById("list").innerHTML = rows.length ? rows.map(j => {
