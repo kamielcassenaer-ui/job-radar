@@ -65,6 +65,7 @@
     <input id="q" type="search" placeholder="Search firm, title, location…">
     <button id="refresh">↻ Refresh</button>
   </div>
+  <div class="toolbar"><div class="tabs" id="loctabs"></div></div>
   <div id="list"></div>
 </div>
 <div class="saved" id="saved">Saved ✓</div>
@@ -73,7 +74,16 @@ const SB = "https://xrazxazxxhkfxtygitte.supabase.co";
 const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhyYXp4YXp4eGhrZnh0eWdpdHRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwMjg3OTIsImV4cCI6MjA5OTYwNDc5Mn0.JHn-0sGd125_o6VCU9agkWReLkWUo_K3FQKR9ZXVtkI";
 const H = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
 const STATUSES = ["new","applied","interview","offer","rejected","ignored"];
-let jobs = [], tab = "active", q = "";
+const LOCS = [["all","All locations"],["london","London"],["amsterdam","Amsterdam"],["brussels","Brussels"],["other","Other"]];
+let jobs = [], tab = "active", q = "", loc = "all";
+
+function locOf(j){
+  const s = ((j.location||"") + " " + j.title).toLowerCase();
+  if (s.includes("london")) return "london";
+  if (s.includes("amsterdam")) return "amsterdam";
+  if (s.includes("brussel")) return "brussels";
+  return "other";
+}
 
 async function load(){
   const r = await fetch(SB + "/rest/v1/jobs?select=*&order=first_seen.desc&limit=1000", {headers: H});
@@ -100,11 +110,19 @@ function render(){
   const tabsDef = [["active","Active"],["new","New"],["applied","Applied"],["interview","Interview"],["offer","Offer"],["rejected","Rejected"],["ignored","Ignored"],["all","All"]];
   document.getElementById("tabs").innerHTML = tabsDef.map(([k,label]) =>
     '<button class="tab'+(tab===k?" active":"")+'" data-t="'+k+'">'+label+'<span class="n">'+(c[k]??0)+'</span></button>').join("");
-  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
+  document.querySelectorAll("#tabs .tab").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
+
+  const statusPass = j => (tab==="all" || (tab==="active" ? (j.status!=="rejected" && j.status!=="ignored") : j.status===tab));
+  const lc = {all:0, london:0, amsterdam:0, brussels:0, other:0};
+  for (const j of jobs) if (statusPass(j)) { lc.all++; lc[locOf(j)]++; }
+  document.getElementById("loctabs").innerHTML = LOCS.map(([k,label]) =>
+    '<button class="tab'+(loc===k?" active":"")+'" data-l="'+k+'">'+label+'<span class="n">'+lc[k]+'</span></button>').join("");
+  document.querySelectorAll("#loctabs .tab").forEach(b => b.onclick = () => { loc = b.dataset.l; render(); });
 
   const ql = q.toLowerCase();
   const rows = jobs.filter(j =>
-    (tab==="all" || (tab==="active" ? (j.status!=="rejected" && j.status!=="ignored") : j.status===tab)) &&
+    statusPass(j) &&
+    (loc==="all" || locOf(j)===loc) &&
     (!ql || (j.firm+" "+j.title+" "+(j.location||"")).toLowerCase().includes(ql)));
 
   document.getElementById("list").innerHTML = rows.length ? rows.map(j => {
