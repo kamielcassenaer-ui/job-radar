@@ -1,0 +1,1027 @@
+{
+  "filters": {
+    "title_include": [
+      "off[- ]?cycle",
+      "\\bintern(ship)?s?\\b",
+      "industrial placement",
+      "\\bplacement\\b",
+      "\\b2027\\b",
+      "\\bstage\\b",
+      "\\bstagiaire?\\b"
+    ],
+    "title_exclude": [
+      "software engineer",
+      "\\bdeveloper\\b",
+      "help ?desk",
+      "human resources",
+      "\\bhr\\b",
+      "marketing",
+      "communicatio",
+      "\\blegal\\b",
+      "juridisch",
+      "recruit",
+      "talent acquisition",
+      "executive assistant",
+      "administrativ",
+      "payroll",
+      "\\bactuar",
+      "data scien",
+      "\\bcyber",
+      "internal audit",
+      "\\bit project\\b",
+      "information technology",
+      "\\bdesigner?\\b",
+      "\\bcreative\\b",
+      "talent[ ,&]+learning",
+      "learning & development"
+    ],
+    "location_include": [
+      "london",
+      "brussels",
+      "bruxelles",
+      "brussel",
+      "amsterdam"
+    ],
+    "location_allow_empty": true
+  },
+  "firms": [
+    {
+      "name": "Blackstone",
+      "adapter": "workday",
+      "params": {
+        "host": "blackstone.wd1.myworkdayjobs.com",
+        "tenant": "blackstone",
+        "site": "Blackstone_Campus_Careers",
+        "searchText": "",
+        "facets": {}
+      },
+      "notes": "Early-careers Workday site; experienced roles on site 'Blackstone_Careers' same tenant."
+    },
+    {
+      "name": "KKR",
+      "adapter": "greenhouse",
+      "params": {
+        "board": "stage"
+      },
+      "notes": "Board token is literally 'stage'. Also carries Global Atlantic roles. Off-cycles seasonal + headhunters."
+    },
+    {
+      "name": "Apollo Global Management",
+      "adapter": "workday",
+      "params": {
+        "host": "athene.wd5.myworkdayjobs.com",
+        "tenant": "athene",
+        "site": "Apollo_Careers",
+        "searchText": "",
+        "facets": {}
+      },
+      "notes": "Shares Workday tenant with Athene affiliate."
+    },
+    {
+      "name": "CVC Capital Partners",
+      "adapter": "json_api",
+      "enabled": false,
+      "params": {
+        "url": "https://apply.workable.com/api/v1/widget/accounts/cvc-credit-partners",
+        "method": "GET",
+        "jobs_path": "jobs",
+        "id_path": "shortcode",
+        "title_path": "title",
+        "location_path": "city",
+        "url_path": "url"
+      },
+      "notes": "CVC has NO public job board; this is CVC Credit's Workable (0 postings, unverified paths). CVC London off-cycles go via KEA/PER/Dartmouth \u2014 apply through those."
+    },
+    {
+      "name": "EQT",
+      "adapter": "greenhouse",
+      "params": {
+        "board": "eqtpartners"
+      },
+      "notes": "Posts London interns directly."
+    },
+    {
+      "name": "Bridgepoint",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://api.smartrecruiters.com/v1/companies/Bridgepoint/postings?limit=100",
+        "method": "GET",
+        "jobs_path": "content",
+        "id_path": "id",
+        "title_path": "name",
+        "location_path": "location.city",
+        "url_path": "id",
+        "url_prefix": "https://jobs.smartrecruiters.com/Bridgepoint/"
+      },
+      "notes": "SmartRecruiters, currently 0 postings (valid endpoint, standard schema). Interns often via Dartmouth/PER."
+    },
+    {
+      "name": "Permira",
+      "adapter": "greenhouse",
+      "params": {
+        "board": "permiraexternalprivate"
+      },
+      "notes": "Posts London investment interns directly. Bare 'permira' board exists but is empty."
+    },
+    {
+      "name": "Cinven",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://cinven.pinpointhq.com/postings.json",
+        "method": "GET",
+        "jobs_path": "data",
+        "id_path": "id",
+        "title_path": "title",
+        "location_path": "location.name",
+        "url_path": "url"
+      },
+      "notes": "Pinpoint ATS. London analyst hiring largely via KEA/PER; occasional direct intern posts."
+    },
+    {
+      "name": "Advent International",
+      "adapter": "workday",
+      "params": {
+        "host": "adventinternational.wd12.myworkdayjobs.com",
+        "tenant": "adventinternational",
+        "site": "AdventCareers",
+        "searchText": "",
+        "facets": {}
+      },
+      "notes": "Posts very little publicly; London investment hiring predominantly via headhunters."
+    },
+    {
+      "name": "Ardian",
+      "adapter": "workday",
+      "params": {
+        "host": "ardian.wd103.myworkdayjobs.com",
+        "tenant": "ardian",
+        "site": "ArdianCareers",
+        "searchText": "",
+        "facets": {}
+      },
+      "notes": "Hires London/Paris interns directly on fixed seasonal intakes."
+    },
+    {
+      "name": "Jefferies",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://jefferies.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/jobboard/vacancy/2/feed",
+        "pattern": "<entry xml:base=\"(?P<url>[^\"]*?/opp/(?P<id>[0-9]+)[^\"]*)\"[\\s\\S]*?<title>(?P<title>[^<]+)</title>"
+      },
+      "notes": "Oleeo Campus board Atom feed. No location field in feed (cities in titles). 2027 London off-cycle already posted.",
+      "filters": {
+        "title_exclude": [
+          "\\bparis\\b",
+          "\\bfrankfurt\\b",
+          "\\bstockholm\\b",
+          "\\bzurich\\b",
+          "\\bmadrid\\b",
+          "\\bmilan\\b",
+          "\\bmunich\\b",
+          "\\bdubai\\b",
+          "\\bmena\\b",
+          "\\bhong kong\\b",
+          "\\bsingapore\\b",
+          "\\bsydney\\b",
+          "\\btokyo\\b",
+          "\\bjapan\\b",
+          "\\bbrazil\\b",
+          "\\bnew york\\b",
+          "\\bhouston\\b",
+          "\\bchicago\\b",
+          "\\bsan francisco\\b",
+          "\\bluxembourg\\b",
+          "\\bgeneva\\b",
+          "\\bisrael\\b",
+          "\\bmumbai\\b",
+          "\\btoronto\\b"
+        ]
+      }
+    },
+    {
+      "name": "Lazard",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://lazard-careers.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/jobboard/vacancy/2/feed",
+        "pattern": "<entry xml:base=\"(?P<url>[^\"]*?/opp/(?P<id>[0-9]+)[^\"]*)\"[\\s\\S]*?<title>(?P<title>[^<]+)</title>"
+      },
+      "notes": "Oleeo Students board \u2014 home of London Summer + Off-Cycle internships. Empty in July; 2027 cycle opens ~Aug/Sep.",
+      "filters": {
+        "title_exclude": [
+          "\\bparis\\b",
+          "\\bfrankfurt\\b",
+          "\\bstockholm\\b",
+          "\\bzurich\\b",
+          "\\bmadrid\\b",
+          "\\bmilan\\b",
+          "\\bmunich\\b",
+          "\\bdubai\\b",
+          "\\bmena\\b",
+          "\\bhong kong\\b",
+          "\\bsingapore\\b",
+          "\\bsydney\\b",
+          "\\btokyo\\b",
+          "\\bjapan\\b",
+          "\\bbrazil\\b",
+          "\\bnew york\\b",
+          "\\bhouston\\b",
+          "\\bchicago\\b",
+          "\\bsan francisco\\b",
+          "\\bluxembourg\\b",
+          "\\bgeneva\\b",
+          "\\bisrael\\b",
+          "\\bmumbai\\b",
+          "\\btoronto\\b"
+        ]
+      }
+    },
+    {
+      "name": "Evercore",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://evercore.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/jobboard/vacancy/2/feed",
+        "pattern": "<entry xml:base=\"(?P<url>[^\"]*?/opp/(?P<id>[0-9]+)[^\"]*)\"[\\s\\S]*?<title>(?P<title>[^<]+)</title>"
+      },
+      "notes": "Oleeo Students board. London off-cycles run year-round; experienced board is .../vacancy/3/feed if ever needed.",
+      "filters": {
+        "title_exclude": [
+          "\\bparis\\b",
+          "\\bfrankfurt\\b",
+          "\\bstockholm\\b",
+          "\\bzurich\\b",
+          "\\bmadrid\\b",
+          "\\bmilan\\b",
+          "\\bmunich\\b",
+          "\\bdubai\\b",
+          "\\bmena\\b",
+          "\\bhong kong\\b",
+          "\\bsingapore\\b",
+          "\\bsydney\\b",
+          "\\btokyo\\b",
+          "\\bjapan\\b",
+          "\\bbrazil\\b",
+          "\\bnew york\\b",
+          "\\bhouston\\b",
+          "\\bchicago\\b",
+          "\\bsan francisco\\b",
+          "\\bluxembourg\\b",
+          "\\bgeneva\\b",
+          "\\bisrael\\b",
+          "\\bmumbai\\b",
+          "\\btoronto\\b"
+        ]
+      }
+    },
+    {
+      "name": "Rothschild & Co",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://rothschildandco.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/jobboard/vacancy/2/feed",
+        "pattern": "<entry xml:base=\"(?P<url>[^\"]*?/opp/(?P<id>[0-9]+)[^\"]*)\"[\\s\\S]*?<title>(?P<title>[^<]+)</title>"
+      },
+      "notes": "Oleeo Student Opportunities board incl. London long-term internships; many Paris 'Stage' posts too.",
+      "filters": {
+        "title_exclude": [
+          "\\bparis\\b",
+          "\\bfrankfurt\\b",
+          "\\bstockholm\\b",
+          "\\bzurich\\b",
+          "\\bmadrid\\b",
+          "\\bmilan\\b",
+          "\\bmunich\\b",
+          "\\bdubai\\b",
+          "\\bmena\\b",
+          "\\bhong kong\\b",
+          "\\bsingapore\\b",
+          "\\bsydney\\b",
+          "\\btokyo\\b",
+          "\\bjapan\\b",
+          "\\bbrazil\\b",
+          "\\bnew york\\b",
+          "\\bhouston\\b",
+          "\\bchicago\\b",
+          "\\bsan francisco\\b",
+          "\\bluxembourg\\b",
+          "\\bgeneva\\b",
+          "\\bisrael\\b",
+          "\\bmumbai\\b",
+          "\\btoronto\\b"
+        ]
+      }
+    },
+    {
+      "name": "Moelis",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://moelis-careers.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/jobboard/vacancy/2/feed",
+        "pattern": "<entry xml:base=\"(?P<url>[^\"]*?/opp/(?P<id>[0-9]+)[^\"]*)\"[\\s\\S]*?<title>(?P<title>[^<]+)</title>"
+      },
+      "notes": "Oleeo Student Opportunities board, empty in July \u2014 off-cycle/summer posts appear seasonally.",
+      "filters": {
+        "title_exclude": [
+          "\\bparis\\b",
+          "\\bfrankfurt\\b",
+          "\\bstockholm\\b",
+          "\\bzurich\\b",
+          "\\bmadrid\\b",
+          "\\bmilan\\b",
+          "\\bmunich\\b",
+          "\\bdubai\\b",
+          "\\bmena\\b",
+          "\\bhong kong\\b",
+          "\\bsingapore\\b",
+          "\\bsydney\\b",
+          "\\btokyo\\b",
+          "\\bjapan\\b",
+          "\\bbrazil\\b",
+          "\\bnew york\\b",
+          "\\bhouston\\b",
+          "\\bchicago\\b",
+          "\\bsan francisco\\b",
+          "\\bluxembourg\\b",
+          "\\bgeneva\\b",
+          "\\bisrael\\b",
+          "\\bmumbai\\b",
+          "\\btoronto\\b"
+        ]
+      }
+    },
+    {
+      "name": "PJT Partners",
+      "adapter": "workday",
+      "params": {
+        "host": "pjtpartners.wd1.myworkdayjobs.com",
+        "tenant": "pjtpartners",
+        "site": "Students",
+        "searchText": "",
+        "facets": {}
+      },
+      "notes": "Workday campus site. London roles post here seasonally."
+    },
+    {
+      "name": "Nomura",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://careers.nomura.com/Nomura/search/?q=intern&locationsearch=London",
+        "pattern": "class=\"jobTitle-link\" href=\"(?P<url>[^\"]+)\">(?P<title>[^<]+)",
+        "url_prefix": "https://careers.nomura.com"
+      },
+      "notes": "PARTIAL: experienced-hire site only. Campus portal nomuracampus.tal.net is captcha-gated (ALTCHA) \u2014 check it manually Aug-Oct for the London off-cycle."
+    },
+    {
+      "name": "Centerview Partners",
+      "adapter": "html_regex",
+      "enabled": false,
+      "params": {
+        "url": "https://www.centerviewpartners.com/careers.aspx",
+        "pattern": "<option value=\"(?P<title>[^\"]{3,})\">"
+      },
+      "notes": "NO public job listings \u2014 London recruiting runs via a resume-drop form on careers.aspx. Apply directly via the form."
+    },
+    {
+      "name": "Goldman Sachs",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://api-higher.gs.com/gateway/api/v1/graphql",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Origin": "https://higher.gs.com",
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "body": {
+          "operationName": "GetCampusRoles",
+          "query": "query GetCampusRoles($searchQueryInput: RoleSearchQueryInput!) { roleSearch(searchQueryInput: $searchQueryInput) { totalCount items { roleId jobTitle jobFunction locations { primary state country city } status division externalSource { sourceId } } } }",
+          "variables": {
+            "searchQueryInput": {
+              "page": {
+                "pageSize": 50,
+                "pageNumber": 0
+              },
+              "sort": {
+                "sortStrategy": "RELEVANCE",
+                "sortOrder": "DESC"
+              },
+              "filters": [],
+              "experiences": [
+                "CAMPUS"
+              ],
+              "searchTerm": "London"
+            }
+          }
+        },
+        "jobs_path": "data.roleSearch.items",
+        "id_path": "roleId",
+        "title_path": "jobTitle",
+        "location_path": "locations.0.city",
+        "url_path": "externalSource.sourceId",
+        "url_prefix": "https://higher.gs.com/roles/"
+      },
+      "notes": "higher.gs.com GraphQL, campus view, London-scoped (GS posts no Benelux campus roles)."
+    },
+    {
+      "name": "JPMorgan",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=all&finder=findReqs;siteNumber=CX_1001,keyword=internship,selectedLocationsFacet=300000057005324,limit=200,offset=0",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "jobs_path": "items.0.requisitionList",
+        "id_path": "Id",
+        "title_path": "Title",
+        "location_path": "PrimaryLocation",
+        "url_path": "Id",
+        "url_prefix": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/"
+      },
+      "notes": "Oracle CX portal, internship keyword + London facet (30 reqs)."
+    },
+    {
+      "name": "JPMorgan (Benelux watch)",
+      "adapter": "json_api",
+      "filters": {
+        "location_include": [
+          "brussels",
+          "bruxelles",
+          "brussel",
+          "amsterdam"
+        ]
+      },
+      "params": {
+        "url": "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=all&finder=findReqs;siteNumber=CX_1001,keyword=internship,sortBy=POSTING_DATES_DESC,limit=200,offset=0",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "jobs_path": "items.0.requisitionList",
+        "id_path": "Id",
+        "title_path": "Title",
+        "location_path": "PrimaryLocation",
+        "url_path": "Id",
+        "url_prefix": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/"
+      },
+      "notes": "Global internship reqs newest-first (287 total, 200 cap = fine newest-first). Location filter restricted to Benelux so London entry above stays the sole London alerter."
+    },
+    {
+      "name": "Morgan Stanley",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://morganstanley.eightfold.ai/api/pcsx/search?domain=morganstanley.com&query=intern&location=London&start=0",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "jobs_path": "data.positions",
+        "id_path": "id",
+        "title_path": "name",
+        "location_path": "locations.0",
+        "url_path": "positionUrl",
+        "url_prefix": "https://morganstanley.eightfold.ai"
+      },
+      "notes": "PARTIAL: experienced portal only (10 results/call cap). Campus portal morganstanley.tal.net is captcha-gated \u2014 check manually Aug-Oct for London off-cycle."
+    },
+    {
+      "name": "Bank of America",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://bankcampuscareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/1/adv/",
+        "pattern": "<a class=\"subject\" href=\"(?P<url>[^\"]*opp/(?P<id>\\d+)[^\"]*)\">\\s*(?P<title>[^<]+?)\\s*</a>\\s*</td>\\s*<td class=\"comm_list_tbody\">\\s*(?P<location>[^<]+?)\\s*</td>"
+      },
+      "notes": "Oleeo campus portal (no captcha), newest first, 50/page. EMEA 2027 cycle opens ~Aug-Sep."
+    },
+    {
+      "name": "Citi",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://jobs.citi.com/search-jobs/results?ActiveFacetID=0&CurrentPage=1&RecordsPerPage=300&Distance=50&RadiusUnitType=0&Keywords=intern+london&Location=&ShowRadius=False&IsPagination=False&FacetType=0&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=1&SearchType=5",
+        "pattern": "sr-job-item__link\\\\\" href=\\\\\"(?P<url>/job/(?P<location>[^/\\\\]+)/[^\\\\]+?/287/(?P<id>\\d+))\\\\\"[^>]*>(?:\\\\r\\\\n\\s*)*(?P<title>[^<\\\\]+)",
+        "url_prefix": "https://jobs.citi.com"
+      },
+      "notes": "Radancy portal (JSON-wrapped escaped HTML, hence \\\\ in regex). London 2026/27 programmes post ~Sep and will match 'intern london' keywords."
+    },
+    {
+      "name": "Barclays",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://search.jobs.barclays/search-jobs/results?ActiveFacetID=0&CurrentPage=1&RecordsPerPage=100&Distance=50&RadiusUnitType=0&Keywords=intern&Location=&ShowRadius=False&IsPagination=False&FacetType=0&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=1&SearchType=5",
+        "pattern": "href=\\\\\"(?P<url>/job/(?P<location>[^/\\\\]+)/[^\\\\]+?/13015/(?P<id>\\d+))\\\\\" class=\\\\\"headline-3 job-title--link[^>]*>(?:<strong>)?(?P<title>[^<]+)",
+        "url_prefix": "https://search.jobs.barclays"
+      },
+      "notes": "Radancy portal, all locations, Keywords=intern. UK cycle opens ~Aug-Sep; titles are '...Internship Programme <City>'."
+    },
+    {
+      "name": "UBS",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://jobs.ubs.com/TGnewUI/Search/Ajax/ProcessSortAndShowMoreJobs",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "body": {
+          "partnerId": "25008",
+          "siteId": "5012",
+          "keyword": "",
+          "location": "",
+          "facetfilterfields": {
+            "Facet": []
+          },
+          "powersearchoptions": {
+            "PowerSearchOption": [
+              {
+                "VerityZone": "formtext23",
+                "Type": "multi-select",
+                "OptionCodes": [
+                  "United Kingdom"
+                ]
+              }
+            ]
+          },
+          "SortType": "LastUpdated",
+          "pageNumber": 1,
+          "encryptedSessionValue": ""
+        },
+        "jobs_path": "Jobs.Job",
+        "id_path": "Questions.0.Value",
+        "title_path": "Questions.11.Value",
+        "location_path": "Questions.12.Value",
+        "url_path": "Link"
+      },
+      "notes": "Kenexa BrassRing, UK-scoped (50/page cap; UK currently 20 roles). Benelux not covered."
+    },
+    {
+      "name": "Deutsche Bank",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://api-deutschebank.beesite.de/search/",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "body": {
+          "LanguageCode": "en",
+          "SearchParameters": {
+            "FirstItem": 1,
+            "CountItem": 400,
+            "MatchedObjectDescriptor": [
+              "PositionID",
+              "PositionTitle",
+              "PositionLocation.CityName",
+              "PositionURI"
+            ],
+            "Sort": [
+              {
+                "Criterion": "PublicationStartDate",
+                "Direction": "DESC"
+              }
+            ]
+          },
+          "SearchCriteria": [
+            {
+              "CriterionName": "PositionFormattedDescription.Content",
+              "CriterionValue": "London Internship"
+            }
+          ]
+        },
+        "jobs_path": "SearchResult.SearchResultItems",
+        "id_path": "MatchedObjectDescriptor.PositionID",
+        "title_path": "MatchedObjectDescriptor.PositionTitle",
+        "location_path": "MatchedObjectDescriptor.PositionLocation.0.CityName",
+        "url_path": "MatchedObjectDescriptor.PositionID",
+        "url_prefix": "https://api-deutschebank.beesite.de/jobhtml/"
+      },
+      "notes": "Beesite API behind careers.db.com; fulltext ORs London+Internship so all internships incl. Benelux are covered. Link opens the raw job-ad JSON; find the same req on careers.db.com to apply."
+    },
+    {
+      "name": "HSBC",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://apply.careers.hsbc.com/emergingtalent/search/?q=",
+        "pattern": "<a class=\"jobTitle-link[^\"]*\"[^>]*href=\"(?P<url>/[^\"]+)\">\\s*(?P<title>[^<]+?)\\s*</a>",
+        "url_prefix": "https://apply.careers.hsbc.com"
+      },
+      "notes": "SuccessFactors early-careers board (incl. London IB off-cycle in season, opens ~Sept). No location field; dedupe handled centrally.",
+      "filters": {
+        "title_exclude": [
+          "\\bparis\\b",
+          "\\bfrankfurt\\b",
+          "\\bstockholm\\b",
+          "\\bzurich\\b",
+          "\\bmadrid\\b",
+          "\\bmilan\\b",
+          "\\bmunich\\b",
+          "\\bdubai\\b",
+          "\\bmena\\b",
+          "\\bhong kong\\b",
+          "\\bsingapore\\b",
+          "\\bsydney\\b",
+          "\\btokyo\\b",
+          "\\bjapan\\b",
+          "\\bbrazil\\b",
+          "\\bnew york\\b",
+          "\\bhouston\\b",
+          "\\bchicago\\b",
+          "\\bsan francisco\\b",
+          "\\bluxembourg\\b",
+          "\\bgeneva\\b",
+          "\\bisrael\\b",
+          "\\bmumbai\\b",
+          "\\btoronto\\b",
+          "\\bmelbourne\\b",
+          "\\bperth\\b",
+          "\\bbrisbane\\b",
+          "\\bauckland\\b",
+          "\\bseoul\\b",
+          "\\bbeijing\\b",
+          "\\bshanghai\\b",
+          "\\bdelhi\\b",
+          "\\bgurugram\\b",
+          "\\bmanila\\b",
+          "\\bjakarta\\b",
+          "\\bphiladelphia\\b",
+          "\\bdallas\\b"
+        ]
+      }
+    },
+    {
+      "name": "BNP Paribas",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://careers.bnpparibas.co.uk/wp-json/wp/v2/gbjf_job_post?per_page=100",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "jobs_path": "",
+        "id_path": "slug",
+        "title_path": "title.rendered",
+        "url_path": "link"
+      },
+      "notes": "BNP UK early-careers WordPress REST API \u2014 all postings are London Long/Off-Cycle Internships. Apply portal itself is captcha-gated Oleeo. WP post ids are UNSTABLE (site recreates posts) - keyed on slug."
+    },
+    {
+      "name": "Societe Generale",
+      "adapter": "html_regex",
+      "filters": {
+        "title_include": [
+          "london",
+          "brussels",
+          "amsterdam",
+          "off[- ]?cycle",
+          "long[- ]?internship"
+        ]
+      },
+      "params": {
+        "url": "https://careers.societegenerale.com/sitemap.xml",
+        "pattern": "<loc>(?P<url>https://careers\\.societegenerale\\.com/en/job-offers/(?P<title>[^<]+))</loc>"
+      },
+      "notes": "Careers API needs OAuth+CSRF, so we watch the sitemap (title = URL slug, no location). Per-firm include narrowed to london/brussels/amsterdam/off-cycle slugs to avoid flooding on French stages."
+    },
+    {
+      "name": "RBC Capital Markets",
+      "adapter": "workday",
+      "params": {
+        "host": "rbc.wd3.myworkdayjobs.com",
+        "tenant": "rbc",
+        "site": "RBCGLOBAL1",
+        "searchText": "intern",
+        "facets": {
+          "Country": [
+            "29247e57dbaf46fb855b224e03170bc7"
+          ]
+        }
+      },
+      "notes": "Main Workday site, UK country facet + intern keyword. Live London 'Off Cycle Intern' found here."
+    },
+    {
+      "name": "RBC (Campus)",
+      "adapter": "workday",
+      "params": {
+        "host": "rbc.wd3.myworkdayjobs.com",
+        "tenant": "rbc",
+        "site": "RBCEARLYTALENT1",
+        "searchText": ""
+      },
+      "notes": "RBC early-talent Workday site \u2014 London summer-analyst reqs post here in season."
+    },
+    {
+      "name": "Macquarie",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://recruitment.macquarie.com/en_US/careers/SearchJobs/?7959=%5B421070%2C421069%5D&7959_format=14495&listFilterMode=1&jobRecordsPerPage=100",
+        "pattern": "<a class=\"link\" href=\"(?P<url>https://recruitment\\.macquarie\\.com/en_US/careers/JobDetail\\?jobId=(?P<id>\\d+))\">\\s*(?P<title>[^<]+?)\\s*</a>"
+      },
+      "notes": "Avature portal filtered to graduate+intern roles. Live 'Off-Cycle Internship, M&A advisory, 2027' is the London office.",
+      "filters": {
+        "title_exclude": [
+          "\\bparis\\b",
+          "\\bfrankfurt\\b",
+          "\\bstockholm\\b",
+          "\\bzurich\\b",
+          "\\bmadrid\\b",
+          "\\bmilan\\b",
+          "\\bmunich\\b",
+          "\\bdubai\\b",
+          "\\bmena\\b",
+          "\\bhong kong\\b",
+          "\\bsingapore\\b",
+          "\\bsydney\\b",
+          "\\btokyo\\b",
+          "\\bjapan\\b",
+          "\\bbrazil\\b",
+          "\\bnew york\\b",
+          "\\bhouston\\b",
+          "\\bchicago\\b",
+          "\\bsan francisco\\b",
+          "\\bluxembourg\\b",
+          "\\bgeneva\\b",
+          "\\bisrael\\b",
+          "\\bmumbai\\b",
+          "\\btoronto\\b",
+          "\\bmelbourne\\b",
+          "\\bperth\\b",
+          "\\bbrisbane\\b",
+          "\\bauckland\\b",
+          "\\bseoul\\b",
+          "\\bbeijing\\b",
+          "\\bshanghai\\b",
+          "\\bdelhi\\b",
+          "\\bgurugram\\b",
+          "\\bmanila\\b",
+          "\\bjakarta\\b",
+          "\\bphiladelphia\\b",
+          "\\bdallas\\b"
+        ]
+      }
+    },
+    {
+      "name": "Perella Weinberg Partners",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://pwpcareers.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed",
+        "pattern": "<entry>[\\s\\S]*?<title>(?P<title>[^<]+)</title>[\\s\\S]*?<link[^>]*href=\"(?P<url>[^\"]+)\""
+      },
+      "notes": "Oleeo Student Opportunities feed, empty in July \u2014 London/Munich/Paris Summer + Off-Cycle apps open in autumn.",
+      "filters": {
+        "title_exclude": [
+          "\\bparis\\b",
+          "\\bfrankfurt\\b",
+          "\\bstockholm\\b",
+          "\\bzurich\\b",
+          "\\bmadrid\\b",
+          "\\bmilan\\b",
+          "\\bmunich\\b",
+          "\\bdubai\\b",
+          "\\bmena\\b",
+          "\\bhong kong\\b",
+          "\\bsingapore\\b",
+          "\\bsydney\\b",
+          "\\btokyo\\b",
+          "\\bjapan\\b",
+          "\\bbrazil\\b",
+          "\\bnew york\\b",
+          "\\bhouston\\b",
+          "\\bchicago\\b",
+          "\\bsan francisco\\b",
+          "\\bluxembourg\\b",
+          "\\bgeneva\\b",
+          "\\bisrael\\b",
+          "\\bmumbai\\b",
+          "\\btoronto\\b",
+          "\\bmelbourne\\b",
+          "\\bperth\\b",
+          "\\bbrisbane\\b",
+          "\\bauckland\\b",
+          "\\bseoul\\b",
+          "\\bbeijing\\b",
+          "\\bshanghai\\b",
+          "\\bdelhi\\b",
+          "\\bgurugram\\b",
+          "\\bmanila\\b",
+          "\\bjakarta\\b",
+          "\\bphiladelphia\\b",
+          "\\bdallas\\b"
+        ]
+      }
+    },
+    {
+      "name": "Houlihan Lokey",
+      "adapter": "workday",
+      "params": {
+        "host": "hl.wd1.myworkdayjobs.com",
+        "tenant": "hl",
+        "site": "Campus",
+        "searchText": ""
+      },
+      "notes": "Dedicated campus Workday site, dominated by off-cycle internships; London posts in season."
+    },
+    {
+      "name": "Guggenheim Partners",
+      "adapter": "workday",
+      "params": {
+        "host": "guggenheim.wd1.myworkdayjobs.com",
+        "tenant": "guggenheim",
+        "site": "Guggenheim_Careers_Campus",
+        "searchText": ""
+      },
+      "notes": "Guggenheim Securities campus Workday site. Live London off-cycle IB intern (Jul-Dec 2026) at setup time."
+    },
+    {
+      "name": "ING",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://careers.ing.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=1&RecordsPerPage=200&Distance=&RadiusUnitType=0&Keywords=intern&Location=&ShowRadius=False&IsPagination=False&FacetTerm=&FacetType=0&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&PostalCode=&ResultsType=0",
+        "pattern": "href=\\\\\"(?P<url>/en/job/[^\"\\\\]+)\\\\\" data-job-id=\\\\\"(?P<id>\\d+)\\\\\">(?:\\\\r\\\\n|\\s)*<h2 class=\\\\\"search-results-item__title[^>]*>(?P<title>[^<]+)</h2>[\\s\\S]{0,500}?job-location\\\\\">(?P<location>[^<]+)</span>",
+        "url_prefix": "https://careers.ing.com"
+      },
+      "notes": "Radancy portal (JSON-wrapped HTML). ~27 Amsterdam/Brussels intern roles incl. Wholesale Banking/CM&A early careers."
+    },
+    {
+      "name": "ABN AMRO",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://www.werkenbijabnamro.nl/api/vacancy/?filters%5Bwerkniveau%5D%5B%5D=stage",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+          "X-Requested-With": "XMLHttpRequest"
+        },
+        "jobs_path": "vacancies",
+        "id_path": "id",
+        "title_path": "title",
+        "location_path": "city",
+        "url_path": "id",
+        "url_prefix": "https://www.werkenbijabnamro.nl/vacancy/"
+      },
+      "notes": "werkenbijabnamro.nl API, werkniveau=stage filter, 10/page (page 1). M&A/CorpFin internships post here."
+    },
+    {
+      "name": "ABN AMRO (p2)",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://www.werkenbijabnamro.nl/api/vacancy/?filters%5Bwerkniveau%5D%5B%5D=stage&pageNumber=2",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+          "X-Requested-With": "XMLHttpRequest"
+        },
+        "jobs_path": "vacancies",
+        "id_path": "id",
+        "title_path": "title",
+        "location_path": "city",
+        "url_path": "id",
+        "url_prefix": "https://www.werkenbijabnamro.nl/vacancy/"
+      },
+      "notes": "Page 2 of the same feed (19 internships currently; add p3 if it grows)."
+    },
+    {
+      "name": "Rabobank",
+      "adapter": "workday",
+      "params": {
+        "host": "rabobank.wd3.myworkdayjobs.com",
+        "tenant": "rabobank",
+        "site": "jobs",
+        "searchText": "intern"
+      },
+      "filters": {
+        "location_include": [
+          "london",
+          "brussels",
+          "bruxelles",
+          "brussel",
+          "amsterdam",
+          "utrecht"
+        ]
+      },
+      "notes": "Workday CXS (rabobank.jobs front-end is WAF-blocked, API is open). IB/M&A internships are Utrecht-based, so Utrecht included for this firm."
+    },
+    {
+      "name": "KBC",
+      "adapter": "json_api",
+      "filters": {
+        "title_include": [
+          "m&a",
+          "m & a",
+          "corporate finance",
+          "investment",
+          "private equity",
+          "securities",
+          "markets",
+          "finan",
+          "treasury"
+        ]
+      },
+      "params": {
+        "url": "https://www.kbc.be/X9Y-P/elasticsearch-service/api/v1/aggregation",
+        "method": "POST",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "templates": [
+            "/apps/jobs/templates/page/vacancy-page",
+            "/apps/jobs/templates/page/vacancy-page-old",
+            "/apps/jobs/templates/page/internship-page",
+            "/apps/jobs/templates/page/internship-page-old"
+          ],
+          "language": "nl",
+          "siteName": "jobs",
+          "rootPaths": [
+            "/content/jobs/nl/vacatures",
+            "/content/jobs/nl/stages"
+          ],
+          "searchTerm": "",
+          "tagNamespaces": [],
+          "sortOrders": [
+            {
+              "term": "publicationDate",
+              "sortOrder": "DESC"
+            },
+            {
+              "term": "_score",
+              "sortOrder": "DESC"
+            }
+          ],
+          "termsAggregations": [],
+          "rangeAggregations": [],
+          "fromIndex": 0,
+          "toIndex": 80
+        },
+        "jobs_path": "pageSearchResponse.searchResults",
+        "id_path": "jobReqId",
+        "title_path": "title",
+        "url_path": "externalizedPath"
+      },
+      "notes": "KBC jobs elasticsearch (vacancies + stages, all Belgium, Dutch titles, no location field). KBC Securities M&A/CorpFin internships post here; per-firm include narrowed to finance topics."
+    },
+    {
+      "name": "Degroof Petercam",
+      "adapter": "html_regex",
+      "params": {
+        "url": "https://www.degroofpetercam.com/en-be/jobs-finance",
+        "pattern": "<tr[^>]*><td><span[^>]*>(?P<title>[^<]+)</span></td><td>(?P<location>[^<]*)</td><td>\\d\\d\\.\\d\\d\\.\\d{4}</td></tr>"
+      },
+      "notes": "Server-rendered job table (no per-job URLs \u2014 browse degroofpetercam.com/en-be/jobs-finance to apply). Mostly Brussels, many internships."
+    },
+    {
+      "name": "Waterland Private Equity",
+      "adapter": "html_regex",
+      "filters": {
+        "location_include": [
+          "netherlands",
+          "belgium",
+          "united kingdom",
+          "london",
+          "amsterdam",
+          "brussel"
+        ]
+      },
+      "params": {
+        "url": "https://www.waterlandpe.com/en/careers/",
+        "pattern": "<span class=\"c-card__category[^>]*\">(?P<location>[^<]*)</span>\\s*<h3 class=\"c-card__title[^>]*\">(?P<title>[^<]+)</h3>[\\s\\S]*?<a href=\"(?P<url>[^\"]+)\" class=\"btn btn-link stretched-link\""
+      },
+      "notes": "WordPress careers cards, location = country (hence country-level include). NL office is Bussum; 3+3 PE internship programme posts here."
+    },
+    {
+      "name": "Egeria",
+      "adapter": "json_api",
+      "params": {
+        "url": "https://egeria.recruitee.com/api/offers/",
+        "method": "GET",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "jobs_path": "offers",
+        "id_path": "id",
+        "title_path": "title",
+        "location_path": "location",
+        "url_path": "careers_url"
+      },
+      "notes": "Recruitee board. Amsterdam PE internships ('Stagiair Private Equity') post here."
+    },
+    {
+      "name": "Gimv",
+      "adapter": "html_regex",
+      "enabled": false,
+      "params": {
+        "url": "",
+        "pattern": ""
+      },
+      "notes": "NO public vacancies ('seldomly posted publicly') \u2014 spontaneous application via gimv.com/en/vacancies-gimv."
+    },
+    {
+      "name": "Rivean Capital",
+      "adapter": "html_regex",
+      "enabled": false,
+      "params": {
+        "url": "",
+        "pattern": ""
+      },
+      "notes": "NO job board anywhere on riveancapital.com \u2014 recruits via LinkedIn/headhunters."
+    }
+  ]
+}
